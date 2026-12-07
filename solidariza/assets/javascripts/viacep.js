@@ -37,14 +37,14 @@ const campoCep = document.getElementById('cep');
 if (campoCep) {
     const campoLogradouro = document.getElementById('logradouro');
     const campoBairro = document.getElementById('bairro');
-    const campoLocalidade = document.getElementById('localidade');
+    const campoCidade = document.getElementById('cidade');
     const campoUf = document.getElementById('uf');
     const cepStatus = document.getElementById('cep-status');
  
     function limparCamposEndereco() {
         if (campoLogradouro) campoLogradouro.value = '';
         if (campoBairro) campoBairro.value = '';
-        if (campoLocalidade) campoLocalidade.value = '';
+        if (campoCidade) campoCidade.value = '';
         if (campoUf) campoUf.value = '';
     }
  
@@ -70,7 +70,7 @@ if (campoCep) {
  
         campoLogradouro.value = endereco.logradouro || '';
         campoBairro.value = endereco.bairro || '';
-        campoLocalidade.value = endereco.localidade || '';
+        campoCidade.value = endereco.localidade || '';
         campoUf.value = endereco.uf || '';
  
         cepStatus.textContent = 'Endereço preenchimento automático realizado com sucesso!';

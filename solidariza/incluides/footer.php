@@ -4,8 +4,9 @@
         <p><small>desenvolvido para fins educacionais- turma TII05</small></p>
     </div>
 </footer>
-<script src="assets/js/main.js"></script>
-<script src="assets/js/validacao.js"></script>
+<script src="./assets/javascripts/main.js"></script>
+<script src="./assets/javascripts/validacao.js"></script>
+<script src="./assets/javascripts/viacep.js"></script>
     <script>
         const menuToggle = document.querySelector('.menu-toggle');
         const menuLinks = document.querySelector('.menu-links');

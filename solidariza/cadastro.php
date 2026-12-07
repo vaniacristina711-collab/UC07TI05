@@ -7,7 +7,7 @@
     <p>Preencha seus dados para participar da campanha de arrecadação</p>
 
   </div>
-    <form id="form-cadastro" class="formulario" method="POST" action="action/auth-register.php">
+    <form id="form-cadastro" class="formulario" method="POST" action="actions/auth_cadastro.php">
     <fieldset class="grupo-secao">
         <legend>Dados pessoais e Acesso</legend>
         <div class="grupo-input">
@@ -38,23 +38,23 @@
            <div class="grupo-input">
             <label for="senha">senha</label>
              <input
-             type="text"
+             type="password"
              id="senha"
              name="senha"
-             placeholder="monimo 6 caracteres"
-             maxlength="6"
+             placeholder="mínimo 6 caracteres"
+             minlength="6"
              required
              >
            </div>
 
            <div class="grupo-input">
-            <label for="Confirmar-senha">Comfirme a senha</label>
+            <label for="confirma-senha">Comfirme a senha</label>
              <input
              type="password"
              id="confirma-senha"
-             name="confirma-senha"
+             name="confirma_senha"
              placeholder="Digite novamente"
-             maxlength="6"
+             minlength="6"
              autocomplete="new-passaword"
              required
              >
@@ -113,11 +113,11 @@
                 <div class="linha-dupla">
  
                     <div class="grupo-input">
-                        <label for="localidade">Cidade</label>
+                        <label for="cidade">Cidade</label>
                         <input
                             type="text"
-                            id="localidade"
-                            name="localidade"
+                            id="cidade"
+                            name="cidade"
                             placeholder="Preenchimento automático"
                             maxlength="100"
                             required

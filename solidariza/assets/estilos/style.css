@@ -581,3 +581,91 @@ ul {
         gap: 0;
     }
 }
+
+/* ==========================================================================
+   12. ESTADOS DE VALIDAÇÃO DE FORMULÁRIOS (AULA 07)
+   ========================================================================== */
+/* Borda vermelha suave para indicar erro de preenchimento */
+.grupo-input input.input-erro {
+    border-color: #D32F2F;
+    box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.15);
+}
+
+/* Borda verde para confirmar que o campo está válido */
+.grupo-input input.input-sucesso {
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 3px var(--cor-fundo-card);
+}
+
+/* Texto de alerta abaixo dos inputs */
+.mensagem-erro,
+.texto-erro {
+    color: #D32F2F;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 5px;
+    min-height: 18px; /* Evita que o layout fique "pulando" quando a mensagem aparece */
+}
+
+/* ==========================================================================
+   13. UX / UI: LOADING E ANIMAÇÃO DE FEEDBACK
+   ========================================================================== */
+/* Texto de confirmação em Verde Folha */
+.texto-sucesso {
+    color: var(--cor-primaria);
+    font-weight: 600;
+}
+
+/* Visual sutil aplicado aos inputs enquanto o fetch() está em andamento */
+.grupo-input input.campo-carregando {
+    background-color: #F1F3F5;
+    color: var(--cor-texto-claro);
+    cursor: wait;
+}
+
+/* Botão desabilitado durante o carregamento */
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* Animação que "pisca" o campo em Verde Sálvia quando preenchido pela API */
+.campo-preenchido {
+    animation: destaquePreenchido 1.2s ease;
+}
+
+@keyframes destaquePreenchido {
+    0% {
+        background-color: var(--cor-fundo-card); /* Verde Sálvia (#E8F5E9) */
+        border-color: var(--cor-primaria);
+    }
+    100% {
+        background-color: var(--cor-branco);
+        border-color: #E0E0E0;
+    }
+}
+
+/* ==========================================================================
+   14. ALERTAS DE FEEDBACK DO BACK-END
+   ========================================================================== */
+.alerta {
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.alerta-erro {
+    background-color: #FFEBEE;
+    color: #C62828;
+    border: 1px solid #EF9A9A;
+}
+
+.alerta-sucesso {
+    background-color: var(--cor-fundo-card); /* Verde Sálvia */
+    color: var(--cor-primaria);              /* Verde Folha */
+    border: 1px solid #A5D6A7;
+}

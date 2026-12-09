@@ -1,4 +1,38 @@
-<?php include './incluides/header.php'; ?>
+<?php
+
+session_start();
+require_once 'config/conexao.php';
+
+$campanhas= [];
+$erroCarregamento = false;
+
+try{ 
+
+$sql= "SELECT id, titulo, descricao, status
+         FROM campanhas 
+         WHERE status = 'ativa'
+         ORDER by id desc";
+
+    $stmt = $pdo->query($sql);
+
+    $campanhas = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+/*
+    echo '<pre>';
+    print_r($campanhas);
+    echo '</pre>';
+    exit.;
+    */
+
+
+}catch(PDOException $erro){
+    error_log('Erro ao carregar campanhas:'. $erro->getMessage());
+    $erroCarregamento = true;
+}
+
+include './incluides/header.php'; 
+
+?>
  
 <main class = 'conteudo-principal'>
  
@@ -48,38 +82,40 @@
  
     <section id = 'campanhas' class = 'vitrine-campanhas'>
         <div class = 'cabecalho-secao'>
-            <h3>Campanhas ativas</h3>
-            <p>Escoçha a causa e faça diferençao hoje memso</p>
-        </div>
-        <div class = 'grid-campanhas'>
-            <article class = 'card-campanha'>
-                <span class = 'badge-stats ativa'>Ativa</span>
-                <h4>Campanha do agasalho</h4>
-                <p class = 'descricao-campanha'>Arrecadação de roupas de inverno, cobertores e calçados em bom estado para famílias em situação de vulnerabilidade.</p>
-                <div class = 'rodape-card'>
-                    <a href="cadastro.php" class = 'btn-bloco btn-sustentavel'>Quero doar</a>
-                </div>
-            </article>
             
+        </div>
+        <?php if($erroCarregamento): ?>
+            <div class="alerta alerta_erro">
+                não foi possivel carregar a campanha no momento, tente mais terde.
+            </div>
+
+        <?php elseif(empty($campanhas)): ?>
+            <div class="estado-vazio">
+                nenhuma campanha ativa no momento,volte em breve para conferir novas açoes.
+            </div>
+
+        <?php else: ?>
+            <div class="grid-campanhas">
+                <?php foreach($campanhas as $campanha): ?>
+                    <article class="card-campanha">
+                        <span class="badge-status ativa">
+                            <?php echo htmlspecialchars(ucfirst($campanha['status'])); ?>
+                        </span>
+                        <h4><?php echo htmlspecialchars($campanha['titulo']); ?></h4>
+                        <p class="descricao-campanha">
+                            <?php echo htmlspecialchars($campanha['descricao']); ?>
+                        </p>
+                        <div class="rodape-card">
+                            <a href="doar.php?campanhas_id=<?php echo (int) $campanha['id']; ?>"class="btn-sustentavel btn-bloco">Quero doar</a>
+
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+
+            </div>
+
+         <?php endif; ?>
         
-            <article class = 'card-campanha'>
-                <span class = 'badge-stats ativa'>Ativa</span>
-                <h4>Césta basica solidaria</h4>
-                <p class = 'descricao-campanha'>Arrecadação de cesta basicas , para famílias em situação de vulnerabilidade.</p>
-                <div class = 'rodape-card'>
-                    <a href="cadastro.php" class = 'btn-bloco btn-sustentavel'>Quero doar</a>
-                </div>
-            </article>
-            
-            <article class = 'card-campanha'>
-                <span class = 'badge-stats ativa'>Ativa</span>
-                <h4>Móves que trasformam</h4>
-                <p class = 'descricao-campanha'>Arrecadação de moveis, usados eletro domestico em bons estado .</p>
-                <div class = 'rodape-card'>
-                    <a href="cadastro.php" class = 'btn-bloco btn-sustentavel'>Quero doar</a>
-                </div>
-            </article>
-        </div>
     </section>
     
  
